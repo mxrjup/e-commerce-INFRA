@@ -66,6 +66,15 @@ spec:
             # Prix et disponibilite des variantes ajoutees au panier.
             - name: CATALOG_SERVICE_URL
               value: http://catalog-service:8081
+            # Retrouve l'identifiant interne du client a partir du sujet de son jeton
+            # (common-lib, UserIdFromSubjectFilter), par la lecture interne de user-service.
+            - name: USER_SERVICE_URI
+              value: http://user-service:8082
+            - name: MCP_USERS_READ_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: internal-read-key
+                  key: MCP_USERS_READ_KEY
           volumeMounts:
             - name: tmp
               mountPath: /tmp
