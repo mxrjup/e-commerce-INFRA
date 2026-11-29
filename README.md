@@ -150,8 +150,6 @@ kubectl create secret generic keycloak-smtp        --from-env-file=k8s/secrets/k
 kubectl create secret generic stripe               --from-env-file=k8s/secrets/stripe.env
 kubectl create secret generic keycloak-user-service --from-env-file=k8s/secrets/keycloak-user-service.env
 kubectl create secret generic internal-read-key    --from-env-file=k8s/secrets/internal-read-key.env
-# facultatif, Google et Apple :
-kubectl create secret generic keycloak-idp         --from-env-file=k8s/secrets/keycloak-idp.env
 ```
 
 | Secret | Obligatoire | Lu par |
@@ -162,14 +160,13 @@ kubectl create secret generic keycloak-idp         --from-env-file=k8s/secrets/k
 | `stripe` | oui | `order-service` |
 | `keycloak-user-service` | oui | Keycloak (secret du client `user-service`) et `user-service` |
 | `internal-read-key` | oui | `user-service`, `notification-service`, `support-service`, `mcp-service` |
-| `keycloak-idp` | non | Keycloak, fournisseurs Google et Apple |
 | `nginx-tls` | déjà là, voir 3. | l'Ingress |
 | `ghcr-pull` | voir 4. | le kubelet, pour tirer les images |
 | `grafana-admin` | pour `monitoring/` | Grafana : son compte d'administration (voir « Supervision ») |
 
-> **Pas de `"` ni de `\`** dans les valeurs de `keycloak-smtp` et
-> `keycloak-idp` : Keycloak les recopie telles quelles dans le JSON du realm
-> avant de le lire, et l'import échoue.
+> **Pas de `"` ni de `\`** dans les valeurs de `keycloak-smtp` : Keycloak les
+> recopie telles quelles dans le JSON du realm avant de le lire, et l'import
+> échoue.
 
 **3. Le certificat TLS.** Rien à faire : l'Ingress porte l'annotation
 `cert-manager.io/cluster-issuer: letsencrypt-etudiants` (le seul émetteur qui

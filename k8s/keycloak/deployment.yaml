@@ -119,11 +119,6 @@ spec:
             # obligatoire, le realm exige la verification des emails.
             - secretRef:
                 name: keycloak-smtp
-            # GOOGLE_* et APPLE_* : facultatif, les deux fournisseurs sont
-            # importes desactives.
-            - secretRef:
-                name: keycloak-idp
-                optional: true
           volumeMounts:
             - name: realm
               mountPath: /opt/keycloak/data/import
