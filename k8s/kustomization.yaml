@@ -80,3 +80,8 @@ replacements:
         fieldPaths:
           - spec.rules.0.host
           - spec.tls.0.hosts.0
+      - select:
+          kind: Ingress
+          name: ecommerce-http
+        fieldPaths:
+          - spec.rules.0.host
