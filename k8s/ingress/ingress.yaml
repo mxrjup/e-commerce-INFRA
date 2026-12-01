@@ -22,6 +22,10 @@ metadata:
     # l'ecole : cert-manager cree et renouvelle seul le certificat Let's
     # Encrypt de l'hote.
     cert-manager.io/cluster-issuer: letsencrypt-etudiants
+    # Audit A-07 : la plateforme ne repond qu'en HTTPS. Le HTTP passe par l'Ingress
+    # « ecommerce-http » ci-dessous, qui redirige vers HTTPS.
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
 spec:
   ingressClassName: traefik
   tls:
@@ -74,6 +78,30 @@ spec:
                   name: http
           # Le plus court prefixe : ne recoit que ce qu'aucune regle plus
           # precise ne prend.
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: web-backoffice
+                port:
+                  name: http
+---
+# Audit A-07 : tout appel en HTTP (port 80) arrive au back-office, dont nginx repond
+# 301 vers la meme adresse en HTTPS (X-Forwarded-Proto = http). Notre compte ne peut
+# pas creer de Middleware Traefik (redirectScheme) : la redirection est donc faite
+# par nginx. Le defi HTTP-01 de cert-manager garde son propre Ingress, plus precis.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ecommerce-http
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: PUBLIC_HOST
+      http:
+        paths:
           - path: /
             pathType: Prefix
             backend:
