@@ -79,6 +79,9 @@ spec:
               value: http://keycloak:8080/auth/realms/ecommerce/protocol/openid-connect/certs
             - name: USER_SERVICE_URI
               value: http://user-service:8082
+            # Audit A-18 : une alerte est verifiee aupres du catalogue (API interne).
+            - name: CATALOG_SERVICE_URI
+              value: http://catalog-service:8081
             # Cle partagee des lectures internes (X-Internal-Key) entre services.
             - name: MCP_USERS_READ_KEY
               valueFrom:
